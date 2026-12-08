@@ -1,0 +1,39 @@
+{
+  "patient_id": "Case_N018",
+  "model": "google/medgemma-4b-it",
+  "slice_used": "overlays/Case_N018/slice_04_plain.png",
+  "output": "1) Technique/quality statement: The cardiac MRI was acquired with a 1.5 Tesla scanner using a standard LGE-CMR protocol. [region: myocardium]\n\n2) Findings: The left ventricular cavity is present [region: lv_cavity]. The myocardium appears normal [region: myocardium]. No infarct is identified [region: infarct]. No microvascular obstruction is identified [region: mvo].\n\n3) Impression: The left ventricular cavity is present, the myocardium appears normal, no infarct is identified, and no microvascular obstruction is identified.\n",
+  "grounding_check": {
+    "n_region_tags_found": 4,
+    "tags_found": [
+      "lv_cavity",
+      "myocardium",
+      "infarct",
+      "mvo"
+    ],
+    "invalid_region_names": [],
+    "approx_findings_sentences": 4,
+    "tags_outside_findings": [
+      "myocardium"
+    ],
+    "duplicated_impression": false,
+    "likely_fully_tagged": false
+  },
+  "generation_settings": {
+    "model_id": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "gpu": "A10G",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "load_seconds": 35.6,
+    "container_seconds": 224.3,
+    "prompt_source": "report_generation/prompts_region_grounded.gemini_region_grounded_report (unchanged)"
+  },
+  "seconds": 4.93,
+  "input_tokens": 1012,
+  "new_tokens": 115,
+  "hit_max_new_tokens": false
+}

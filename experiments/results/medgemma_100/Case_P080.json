@@ -1,0 +1,40 @@
+{
+  "patient_id": "Case_P080",
+  "model": "google/medgemma-4b-it",
+  "slice_used": "overlays/Case_P080/slice_05_plain.png",
+  "output": "1) Technique/quality statement: The cardiac MRI was acquired with good spatial resolution and signal-to-noise ratio [region: myocardium].\n\n2) Findings: The left ventricular cavity is present [region: lv_cavity].\n\n3) Findings: The myocardium is present [region: myocardium].\n\n4) Findings: An infarct is identified in the left ventricle [region: infarct].\n\n5) Findings: No microvascular obstruction is identified [region: mvo].\n\n6) Impression: There is an infarct in the left ventricle [region: infarct].\n",
+  "grounding_check": {
+    "n_region_tags_found": 4,
+    "tags_found": [
+      "lv_cavity",
+      "myocardium",
+      "infarct",
+      "mvo"
+    ],
+    "invalid_region_names": [],
+    "approx_findings_sentences": 4,
+    "tags_outside_findings": [
+      "myocardium",
+      "infarct"
+    ],
+    "duplicated_impression": false,
+    "likely_fully_tagged": false
+  },
+  "generation_settings": {
+    "model_id": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "gpu": "A10G",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "load_seconds": 32.2,
+    "container_seconds": 447.8,
+    "prompt_source": "report_generation/prompts_region_grounded.gemini_region_grounded_report (unchanged)"
+  },
+  "seconds": 5.1,
+  "input_tokens": 1012,
+  "new_tokens": 116,
+  "hit_max_new_tokens": false
+}

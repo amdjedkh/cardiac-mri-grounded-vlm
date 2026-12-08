@@ -1,0 +1,38 @@
+{
+  "patient_id": "Case_N040",
+  "model": "google/medgemma-4b-it",
+  "slice_used": "overlays/Case_N040/slice_03_plain.png",
+  "output": "1) Technique/quality statement: The cardiac MRI was acquired with a 1.5 Tesla scanner using a standard LGE-CMR protocol. [region: myocardium]\n\n2) The left ventricular cavity appears normal in size and shape. [region: lv_cavity]\n\n3) The myocardium shows no evidence of significant edema. [region: myocardium]\n\n4) No infarct is identified. [region: infarct]\n\n5) No microvascular obstruction is identified. [region: mvo]\n\nImpression: The left ventricular cavity, myocardium, infarct, and microvascular obstruction are all normal.\n",
+  "grounding_check": {
+    "n_region_tags_found": 0,
+    "tags_found": [],
+    "invalid_region_names": [],
+    "approx_findings_sentences": 0,
+    "tags_outside_findings": [
+      "myocardium",
+      "lv_cavity",
+      "myocardium",
+      "infarct",
+      "mvo"
+    ],
+    "duplicated_impression": false,
+    "likely_fully_tagged": false
+  },
+  "generation_settings": {
+    "model_id": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "gpu": "A10G",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "load_seconds": 35.6,
+    "container_seconds": 224.3,
+    "prompt_source": "report_generation/prompts_region_grounded.gemini_region_grounded_report (unchanged)"
+  },
+  "seconds": 5.53,
+  "input_tokens": 1012,
+  "new_tokens": 125,
+  "hit_max_new_tokens": false
+}

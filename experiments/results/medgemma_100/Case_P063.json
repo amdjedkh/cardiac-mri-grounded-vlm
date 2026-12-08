@@ -1,0 +1,44 @@
+{
+  "patient_id": "Case_P063",
+  "model": "google/medgemma-4b-it",
+  "slice_used": "overlays/Case_P063/slice_04_plain.png",
+  "output": "1) Technique/quality statement: The image is a LGE-CMR slice with corresponding segmentation overlay. [region: lv_cavity]\n\n2) The left ventricular cavity appears normal in size and shape [region: lv_cavity]. [region: myocardium]\n\n3) There is a region of myocardial edema identified in the anterior wall of the left ventricle [region: infarct]. [region: myocardium]\n\n4) There is a region of microvascular obstruction identified in the anterior wall of the left ventricle [region: mvo]. [region: myocardium]\n\n5) No infarct is identified [region: infarct]. [region: myocardium]\n\n6) No microvascular obstruction is identified [region: mvo]. [region: myocardium]\n\nImpression: There is a region of myocardial edema in the anterior wall of the left ventricle, and a region of microvascular obstruction in the anterior wall of the left ventricle.\n",
+  "grounding_check": {
+    "n_region_tags_found": 0,
+    "tags_found": [],
+    "invalid_region_names": [],
+    "approx_findings_sentences": 0,
+    "tags_outside_findings": [
+      "lv_cavity",
+      "lv_cavity",
+      "myocardium",
+      "infarct",
+      "myocardium",
+      "mvo",
+      "myocardium",
+      "infarct",
+      "myocardium",
+      "mvo",
+      "myocardium"
+    ],
+    "duplicated_impression": false,
+    "likely_fully_tagged": false
+  },
+  "generation_settings": {
+    "model_id": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "gpu": "A10G",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "load_seconds": 33.7,
+    "container_seconds": 480.2,
+    "prompt_source": "report_generation/prompts_region_grounded.gemini_region_grounded_report (unchanged)"
+  },
+  "seconds": 8.17,
+  "input_tokens": 1012,
+  "new_tokens": 190,
+  "hit_max_new_tokens": false
+}

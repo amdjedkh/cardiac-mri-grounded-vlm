@@ -1,0 +1,32 @@
+{
+  "patient_id": "Case_P009",
+  "model": "google/medgemma-4b-it",
+  "slice_used": "overlays/Case_P009/slice_04_plain.png",
+  "output": "1) Technique/quality statement: The image is a LGE-CMR slice with accurate segmentation.\n2) LV cavity: The left ventricular cavity is present [lv_cavity].\n3) Myocardium: The myocardium is present [myocardium].\n4) Infarct: An infarct is identified [infarct].\n5) MVO: No microvascular obstruction is identified [mvo].\n6) LV cavity: The LV cavity is present [lv_cavity].\n7) Myocardium: The myocardium is present [myocardium].\n8) Infarct: An infarct is identified [infarct].\n9) MVO: No microvascular obstruction is identified [mvo].\n10) LV cavity: The LV cavity is present [lv_cavity].\n11) Myocardium: The myocardium is present [myocardium].\n12) Infarct: An infarct is identified [infarct].\n13) MVO: No microvascular obstruction is identified [mvo].\n14) LV cavity: The LV cavity is present [lv_cavity].\n15) Myocardium: The myocardium is present [myocardium].\n16) Infarct: An infarct is identified [infarct].\n17) MVO: No microvascular obstruction is identified [mvo].\n18) LV cavity: The LV cavity is present [lv_cavity].\n19) Myocardium: The myocardium is present [myocardium].\n20) Infarct: An infarct is identified [infarct].\n21) MVO: No microvascular obstruction is identified [mvo].\n22) LV cavity: The LV cavity is present [lv_cavity].\n23) Myocardium: The myocardium is present [myocardium].\n24) Infarct: An infarct is identified [infarct].\n25) MVO: No microvascular obstruction is identified [mvo].\n26) LV cavity: The LV cavity is present [lv_cavity].\n27) Myocardium: The myocardium is present [myocardium].\n28) Infarct: An infarct is identified [infarct].\n29) MVO: No microvascular obstruction is identified [mvo].\n30) LV cavity: The LV cavity is present [lv_cavity].\n31) Myocardium: The myocardium is present [myocardium].\n32) Infarct: An infarct is identified [infarct].\n33) MVO: No microvascular obstruction is identified [mvo].\n34) LV cavity: The LV cavity is present [lv_cavity].\n35) Myocardium: The myocardium is present [myocardium].\n36) Infarct: An infarct is identified [infarct].\n37) MVO: No microvascular obstruction is identified [mvo].\n38) LV cavity: The LV cavity is present [lv_cavity].\n39) Myocardium: The myocardium is present [myocardium].\n40) Infarct: An infarct is identified [infarct].\n41) MVO: No microvascular obstruction is identified [mvo].\n42) LV cavity: The LV cavity is present [lv_cavity].\n43) Myocardium: The myocardium is present [myocardium].\n44) Infarct: An infarct is identified [infarct].\n45) MVO: No microvascular obstruction is identified [mvo].\n46) LV cavity: The LV cavity is present [lv_cavity].\n47) Myocardium: The myocardium is present [myocardium].\n48) Infarct: An infarct is identified [infarct].\n49) MVO: No microvascular obstruction is identified [mvo].\n50) LV cavity: The LV cavity is present [lv_cavity].\n51) Myocardium: The myocardium is present [myocardium].\n52) Infarct: An infarct is identified [infarct].\n53) MVO: No microvascular obstruction is identified [mvo].\n54) LV cavity: The LV cavity is present [lv_cavity].\n55) Myocardium: The myocardium is present [myocardium].\n56) Infarct: An infarct is identified [infarct].\n57) MVO: No microvascular obstruction is identified [mvo].\n58) LV cavity: The LV cavity is present [lv_cavity].\n59) Myocardium: The myocardium is present [myocardium].\n60) Infarct: An infarct is identified [infarct].\n61) MVO: No microvascular obstruction is identified [mvo].\n62) LV cavity",
+  "grounding_check": {
+    "n_region_tags_found": 0,
+    "tags_found": [],
+    "invalid_region_names": [],
+    "approx_findings_sentences": 0,
+    "tags_outside_findings": [],
+    "duplicated_impression": false,
+    "likely_fully_tagged": true
+  },
+  "generation_settings": {
+    "model_id": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "gpu": "A10G",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "load_seconds": 30.5,
+    "container_seconds": 427.9,
+    "prompt_source": "report_generation/prompts_region_grounded.gemini_region_grounded_report (unchanged)"
+  },
+  "seconds": 40.78,
+  "input_tokens": 1012,
+  "new_tokens": 1024,
+  "hit_max_new_tokens": true
+}
