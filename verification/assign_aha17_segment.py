@@ -10,8 +10,15 @@ was in the "anteroseptal wall." This script computes which AHA17 angular
 sector the infarct's centroid actually falls into, so that claim can be
 checked against something real instead of being left as "unverified."
 
-ORIENTATION (confirmed by author inspection of 5 cases, pending cardiologist confirmation: P019, P004, P055, P010, P029;
-the NIfTI headers carry no usable orientation, so this rests on the images):
+ORIENTATION STATUS (checked 2026-12-10; the assumptions listed below are what this script uses):
+  - The NIfTI headers are placeholders (the same affine, diag(-1, -1, 1) with zero origin, in all 80 train images)
+    and give no orientation.
+  - Slice order is supported: in 80 of 80 train cases the LV cavity is larger at the high-index end
+    (verification/slice_order_check.py, median Spearman +0.831 between slice index and cavity area), so slice 0 = apex.
+  - Left/right (which side the RV is on) is NOT confirmed. The anatomy readings are tentative and lean towards the
+    opposite of the assumption below. Location scores stay provisional until a clinician checks it.
+    Dice results do not depend on it.
+ASSUMED ORIENTATION used by this script:
   - array slice [axis0, axis1] is read with axis0 as rows (row 0 = image top)
     and axis1 as columns, no flip
   - anterior = image top

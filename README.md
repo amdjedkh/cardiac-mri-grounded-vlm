@@ -42,7 +42,7 @@ Two generations of approach here, both present for reference:
 ### `verification/`
 Quantitative tools to check report claims against actual mask geometry, rather than trusting model output or eyeballing images.
 - `verify_slice_claims.py` — `angular_coverage()` (what % of the ring a region covers), `contiguity_score()` (smooth solid arc vs. scattered fragments), `position_along_arc()` (is a region centered or off to one edge)
-- `assign_aha17_segment.py` — computes AHA 17-segment assignment from mask geometry. **Orientation:** image top = anterior, image right = septal, slice 0 = apex and last slice = base (assumed from author inspection; not confirmed by a cardiologist). Limitation: base/mid/apical is a coarse thirds split of the slice stack on 5-9 slices (4-10 across EMIDEC), not a precise measurement.
+- `assign_aha17_segment.py` — computes AHA 17-segment assignment from mask geometry. **Orientation:** image top = anterior, image right = septal, slice 0 = apex and last slice = base (see the orientation status in the docstring of that file and in `docs/START_HERE.md`: headers are placeholders; slice order supported; left/right not confirmed). Limitation: base/mid/apical is a coarse thirds split of the slice stack on 5-9 slices (4-10 across EMIDEC), not a precise measurement.
 - `check_location_claims_batch.py` — checks the wall named in every report (anterior/inferior/septal/lateral) against the AHA17 wall computed from the mask
 - `spot_check_reports.py` — checks reports for P019, P004, P055, P060 against geometry already established
 - `slice_consistency_metrics.py`, `scan_real_consistency.py` — slice-to-slice smoothness of cavity size/centroid on real cases (shared metric used by the synthetic checks)
@@ -111,7 +111,7 @@ Applies to the LeFusion insert run v1 (200 volumes, `experiments/EXPERIMENT_LOG.
 
 The data, synthetic-generation and segmentation experiments have run once on the 20 test patients (9 nnU-Net models, arms 1-3, 3 seeds); results and limits are in `docs/START_HERE.md` and `experiments/EXPERIMENT_LOG.md`.
 Report generation has been run with Gemini, a rule-based template and MedGemma-4B on 100 cases; location scoring is done for Gemini and the rule-based baseline, not yet for MedGemma.
-Not done: arms 4 and 5, the predicted-mask report pipeline, cardiologist confirmation of the orientation.
+Not done: arms 4 and 5, the predicted-mask report pipeline, clinician confirmation of the left/right orientation (location scores stay provisional until then; Dice does not depend on it).
 
 ## Environment setup
 

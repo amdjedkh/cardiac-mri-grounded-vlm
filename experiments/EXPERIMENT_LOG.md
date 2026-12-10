@@ -174,3 +174,20 @@ e26c56f4b4194b6329f3f33841926bc22c61a279db31424ae753aef8629a1662  dice_test_labe
 
 ## 2026-12-10: orientation case count (correction)
 - Written 2026-12-10; it concerns the README remark of an earlier date. The number of cases inspected to fix the orientation (image top = anterior, right = septal) was never logged. The README's earlier "5 cases" was an unlogged remark and has been removed. The author will re-check the 20-case `orientation_sample.png` (made by `verification/make_orientation_sample.py`). Until then the orientation is assumed, not confirmed by a cardiologist.
+
+## 2026-12-10: slice-order check and orientation declaration
+- Hypothesis (stated by the author before the check ran; recorded here after the run, not in a file beforehand): the LV cavity is smaller at the apex, so the apex is the LOW-index end of the slice axis.
+- Check: `verification/slice_order_check.py`, 80 train cases, cavity (label 1) area per labelled slice. Result: larger cavity at the high-index end (last 2 vs first 2 labelled slices) in 80, at the low-index end in 0, ties 0, fewer than 4 labelled slices 0. Spearman between slice index and cavity area: positive in 80 of 80, median +0.831. The hypothesis is supported: slice 0 = apex.
+- Header check (same day): all 80 train images carry the same affine, diag(-1, -1, 1) with zero origin; the NIfTI headers are placeholders and give no orientation. Which side the RV is on (left/right) is not established; the anatomy readings of `verification/orientation_crops.png` are tentative and lean towards the opposite of the code's assumption (image right = septal).
+- Declaration: location scores will be reported under both orientations (assumed, and septal/lateral mirrored; `experiments/orientation_sensitivity.py`). The primary orientation is chosen from the clinician's answer, not from the scores. Dice results do not depend on the orientation.
+- Gemini location scores under both orientations (existing reports only, no new runs; assumed orientation reproduces the 2026-11-03 numbers) are in the next entry.
+
+## 2026-12-10: Gemini location scores under both orientations
+`experiments/orientation_sensitivity.py` (default and `--mirror`), recall-only and two-sided checks, shuffle baseline 1000 permutations seed 42; right / checkable (chance, 5th-95th percentile). No orientation is chosen here.
+| source | check | assumed (right = septal) | mirrored (septal and lateral swapped) |
+|---|---|---|---|
+| gemini old100 | recall-only | 28/50 = .56 (.33 [.21-.46]) | 22/50 = .44 (.30 [.19-.42]) |
+| gemini old100 | two-sided | 9/50 = .18 (.07 [.00-.14]) | 5/50 = .10 (.06 [.00-.13]) |
+| gemini new100 | recall-only | 21/37 = .57 (.30 [.17-.46]) | 15/37 = .41 (.29 [.14-.42]) |
+| gemini new100 | two-sided | 8/37 = .22 (.07 [.00-.14]) | 4/37 = .11 (.08 [.00-.17]) |
+- The legacy check (arc-midpoint AHA segment) and the rule-based reports are not included (the rule-based reports use the same orientation to write their text, so mirroring only the scorer would be inconsistent).
