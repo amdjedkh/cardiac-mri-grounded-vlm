@@ -1,5 +1,7 @@
 Copyright (c) 2026 Amdjed Khelifi. All rights reserved. See LICENSE.
 
+**New here? Read [docs/START_HERE.md](docs/START_HERE.md) first (10 minutes: what exists, results, limits).**
+
 # Cardiac MRI Grounded VLM
 
 Research code for cardiac MRI reports that can be checked against the scan: region-grounded report generation, synthetic data, geometry checks, and physician review. For a plain-language summary of the whole project, see [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
@@ -107,7 +109,9 @@ Applies to the LeFusion insert run v1 (200 volumes, `experiments/EXPERIMENT_LOG.
 
 ## Status
 
-The data and synthetic-generation stages are in progress. Experiments have not started.
+The data, synthetic-generation and segmentation experiments have run once on the 20 test patients (9 nnU-Net models, arms 1-3, 3 seeds); results and limits are in `docs/START_HERE.md` and `experiments/EXPERIMENT_LOG.md`.
+Report generation has been run with Gemini, a rule-based template and MedGemma-4B on 100 cases; location scoring is done for Gemini and the rule-based baseline, not yet for MedGemma.
+Not done: arms 4 and 5, the predicted-mask report pipeline, cardiologist confirmation of the orientation.
 
 ## Environment setup
 

@@ -32,7 +32,17 @@ Arms: 1 = real data; 2 = real + 197 inserts; 3 = real with stronger augmentation
 | 3 vs 1 (secondary) | +0.0036 [-0.0102, +0.0173] | -0.0046 [-0.0265, +0.0223] |
 | 2 vs 3 (secondary) | +0.0339 [+0.0149, +0.0572] | +0.0287 [+0.0121, +0.0461] |
 
+Reading: arm 2 has higher infarct Dice than arm 1 on the 13 test patients in both crops; the interval excludes 0. Arm 3 vs arm 1: the interval includes 0 in both crops. Arm 2 vs arm 3: higher for arm 2, the interval excludes 0 in both crops.
+
 Mean infarct Dice per arm (mean over seeds): label-box 0.5328 / 0.5704 / 0.5365 (arms 1 / 2 / 3); centre 0.5011 / 0.5253 / 0.4966.
+
+Read the result together with these points:
+- Arm 2 has more infarct false positives on normal hearts than arm 1 in the label-box crop (table below).
+- Only 13 pathological test patients, one split.
+- The generator (LeFusion) weights probably saw the test patients; the inserts themselves contain no test patient.
+- Arms 4 and 5 (the brightness control in `experiments/SEGMENTATION_COMPARISON_PLAN.md`) have not been run.
+- The interval comes from resampling patients; the variation between the 3 training seeds is not in it (the seed mean is used per case).
+- The label-box crop is built from the expert contour, so its Dice is optimistic. The centre crop uses no label information.
 
 Infarct false-positive voxels per normal case (7 normal test cases, mean over seeds; same log entry):
 
@@ -53,13 +63,9 @@ The rule-based scores are not independent evidence: v1 on the legacy check is ci
 
 MedGemma-4B zero-shot, Gemini's prompt text, 100 cases (log: "MedGemma-4B zero-shot, all 100 cases"): 25 of 100 hit the 1024-token limit; 7 of 100 name a wall for the infarct; 47 of 100 give a technique line with scanner or sequence detail (regex counts). Its location accuracy was not scored.
 
-## Limitations
+## Other limitations
 - Synthetic lesion contrast is about 63% of real (+0.146 vs +0.231 on the [-1, 1] scale); the size trend is reversed.
-- The label-box crop uses the expert contour, so its Dice is optimistic; the centre crop uses no label information. Both are reported.
 - The AHA orientation (image top = anterior, right = septal) was checked by the author on 5 cases and is not confirmed by a cardiologist. Both location checks depend on it.
-- 13 pathological test cases: the intervals are wide and one split was used.
-- LeFusion's pretrained weights probably saw the test patients (trained on EMIDEC without our split). The inputs are test-free; the texture model may not be.
-- Arm 2 has more false-positive infarct voxels on normal hearts than arm 1 in the label-box crop; the Dice gain is not the whole picture.
 - The generated images have no seed and cannot be regenerated; the backup is the only copy.
 - The test evaluation was logged after it ran, not before.
 
@@ -67,7 +73,7 @@ MedGemma-4B zero-shot, Gemini's prompt text, 100 cases (log: "MedGemma-4B zero-s
 - Predicted-mask report pipeline (plan only: `docs/predicted_mask_pipeline_plan.md`).
 - Location correctness of the MedGemma reports against the mask.
 - Cardiologist confirmation of the orientation; physician review of reports.
-- Arms 4 and 5; no second dataset; no external validation.
+- Arms 4 and 5 (see above); no second dataset; no external validation.
 - Modal and Vertex billing totals were not read (costs in the log are estimates).
 
 ## How to reproduce
