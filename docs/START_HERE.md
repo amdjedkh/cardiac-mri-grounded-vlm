@@ -86,7 +86,7 @@ MedGemma-4B zero-shot, Gemini's prompt text, 100 cases (log: "MedGemma-4B zero-s
 ## Other limitations
 - Synthetic lesion contrast is about 63% of real (+0.146 vs +0.231 on the [-1, 1] scale).
 - Insert contrast rises with lesion size across tertiles (0.126, 0.152, 0.160) while real train lesions go the other way (0.251, 0.223, 0.219); log entry "2026-11-02: LeFusion lesion inserts into train normal hearts (insert run v1)", Results.
-- The AHA orientation (image top = anterior, right = septal) is assumed in both location checks and has not been confirmed by a cardiologist.
+- **Orientation.** The NIfTI headers are placeholders (the same affine in all 80 train images) and give no orientation. Slice order is supported: in 80 of 80 train cases the LV cavity is larger at the high-index end (median Spearman +0.831), so slice 0 = apex. Left/right (which side the RV is on) is NOT confirmed; the anatomy readings (`orientation_sample.png` and a 6-case figure that is not in the repo) are inconclusive. Location scores stay provisional until a clinician checks it. Dice results do not depend on it. Gemini location scores under both orientations: `experiments/orientation_sensitivity.py` (see the log, 2026-12-10).
 - The generated images have no seed and cannot be regenerated; the backup is the only copy.
 - The test evaluation was logged after it ran, not before.
 
