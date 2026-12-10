@@ -3,7 +3,7 @@
 ## What the project does
 1. Builds synthetic infarct (late gadolinium) cardiac MRI volumes by inserting real lesion masks into normal hearts and letting a diffusion model (LeFusion) paint the texture, then asks whether adding them improves an nnU-Net infarct segmentation on 20 held-out EMIDEC test patients.
 2. Generates region-grounded text reports (every finding sentence ends with a `[region: ...]` tag) with Gemini, and scores them against the expert mask, with a rule-based template and MedGemma-4B as comparisons.
-3. Everything is declared before it is run and logged in `experiments/EXPERIMENT_LOG.md`; no number below comes from outside the logs.
+3. The segmentation test was declared before it ran (`experiments/EVAL_DECLARATIONS.md`) but logged afterwards; the location checks and the MedGemma counts were defined after the outputs were seen. Numbers below come from `experiments/EXPERIMENT_LOG.md` and `experiments/results/`.
 
 ## What exists and where
 | Item | Where |
@@ -51,6 +51,26 @@ Infarct false-positive voxels per normal case (7 normal test cases, mean over se
 | Label-box | 4.67 | 33.90 | 9.43 |
 | Centre | 28.38 | 34.19 | 8.24 |
 
+For scale: the median expert infarct size of the 13 pathological test cases is 759 voxels (range 172 to 2090) in the 72 x 72 x 10 crop (from the `gt_infarct` column of the saved test CSVs; no voxels are lost by either crop).
+
+Per-seed difference in infarct Dice, arm 2 minus arm 1 (13 pathological cases):
+
+| Crop | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Label-box | +0.0385 | +0.0384 | +0.0359 |
+| Centre | +0.0297 | +0.0262 | +0.0166 |
+
+LV, myocardium and MVO Dice, mean +- std over the 3 seeds (descriptive, no declared test). Mean over test cases that have the class in the expert mask; MVO has few cases and a large seed spread.
+
+| Crop | Class | Arm 1 | Arm 2 | Arm 3 |
+|---|---|---|---|---|
+| Label-box | LV | 0.9370 +- 0.0004 | 0.9369 +- 0.0005 | 0.9373 +- 0.0009 |
+| Label-box | Myocardium | 0.8504 +- 0.0018 | 0.8489 +- 0.0018 | 0.8513 +- 0.0021 |
+| Label-box | MVO | 0.1848 +- 0.0415 | 0.1728 +- 0.0380 | 0.1913 +- 0.0317 |
+| Centre | LV | 0.9203 +- 0.0015 | 0.9214 +- 0.0022 | 0.9247 +- 0.0016 |
+| Centre | Myocardium | 0.8347 +- 0.0020 | 0.8349 +- 0.0026 | 0.8340 +- 0.0005 |
+| Centre | MVO | 0.2095 +- 0.0270 | 0.1899 +- 0.0065 | 0.1655 +- 0.0140 |
+
 Report location scores, "right / checkable" (chance = shuffled pairing, 1000 permutations, in brackets). Log: "two-sided location check, shuffle baseline, rule-based v2, new Gemini reports" (2026-11-03). Checkable means the report names a wall and the slice shown has infarct.
 
 | Source (100 cases) | Two-sided check (primary) | Recall-only check |
@@ -64,8 +84,8 @@ The rule-based scores are not independent evidence: v1 on the legacy check is ci
 MedGemma-4B zero-shot, Gemini's prompt text, 100 cases (log: "MedGemma-4B zero-shot, all 100 cases"): 25 of 100 hit the 1024-token limit; 7 of 100 name a wall for the infarct; 47 of 100 give a technique line with scanner or sequence detail (regex counts). Its location accuracy was not scored.
 
 ## Other limitations
-- Synthetic lesion contrast is about 63% of real (+0.146 vs +0.231 on the [-1, 1] scale); the size trend is reversed.
-- The AHA orientation (image top = anterior, right = septal) was checked by the author on 5 cases and is not confirmed by a cardiologist. Both location checks depend on it.
+- Synthetic lesion contrast is about 63% of real (+0.146 vs +0.231 on the [-1, 1] scale).
+- The AHA orientation (image top = anterior, right = septal) is assumed in both location checks and has not been confirmed by a cardiologist.
 - The generated images have no seed and cannot be regenerated; the backup is the only copy.
 - The test evaluation was logged after it ran, not before.
 
