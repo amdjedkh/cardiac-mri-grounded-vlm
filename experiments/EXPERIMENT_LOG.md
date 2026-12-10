@@ -202,3 +202,6 @@ e26c56f4b4194b6329f3f33841926bc22c61a279db31424ae753aef8629a1662  dice_test_labe
 - Hypothesis: on mid-ventricular slices (the middle third of the labelled slices) the outer ring of the LV on the lateral side (touching lung) is darker than on the septal side (touching RV blood), so the image side with the darker ring is lateral.
 - Decision rule: if the same side (image left or image right) is darker in at least 64 of the 80 train cases, report that side as lateral (supporting evidence, not confirmation); otherwise report "uninformative".
 - Declaration: the primary orientation comes from the clinician; if none is available, from this check; never from the Gemini scores.
+
+## 2026-12-10: lung-side check, result
+`verification/lung_side_check.py`, 80 train cases, mid slices, ring 4 to 12 px, sectors within 45 degrees of image-left and image-right. Left darker in 59, right darker in 21, ties 0; median left minus right -0.0472 (window units). Declared rule: the same side darker in at least 64 of 80 to report it as lateral; 59 is below 64, so the result is reported as **uninformative**. Not a confirmation or a refutation of either orientation.
