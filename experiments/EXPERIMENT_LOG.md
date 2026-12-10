@@ -136,3 +136,41 @@ Launched from commit `a76a706` (branch `launch-arms-1-3`), 2026-11-04 about 09:2
 - Script `experiments/medgemma_100.py`: Gemini's exact system and user text (`gemini_region_grounded_report`, unchanged) and the same plain + overlay image pair (middle slice), MedGemma's chat template. google/medgemma-4b-it revision `290cda5eeccbee130f987c4ad74a59ae6f196408`, bf16, greedy (do_sample False), max_new_tokens 1024, A10G, torch 2.15.0+cu132, transformers 5.22.2. Output folder `run_medgemma_100/outputs_region_grounded/` under the EMIDEC root (new; 3 records).
 - Cases Case_N006 (normal), Case_P001, Case_P002. N006 degenerated into a repeating list (59+ items, hit the 1024-token limit, 42 s); P001 and P002 gave 103 and 107 tokens, short generic text with all four regions present, one tag outside Findings. Container time 98.6 s (a first attempt of the same call failed on result deserialization after running; it was billed too). Estimated cost for the check about $0.03 x 2 at an unverified $1.10/h.
 - Hard cap 3 USD (time cap in the script). Waiting for the user's decision on the other 97.
+
+## 2026-11-09: test evaluation of the 9 nnU-Net models (run once, both crops)
+- Run 2026-11-09 (02:09-02:21); entry written 2026-12-08.
+- Authorised by the user ("run on test"). Run 02:09 to 02:21 CET by `~/nnunet_work/run_test_all.sh`: `evaluate.py dice --split test --confirm "run on test"` for crops labelbox and centre, arms 1,2,3 x seeds 0,1,2 (18 calls, all exit 0). Script SHA-256 `cf6860f9f787940c929611c8c4b83c909ff8e7989fc670200aed8c068a20e4b4` (checked again before this entry; printed in every run header). Script not edited. Final checkpoints only (`checkpoint_final.pth`). 20 test cases, 13 pathological, 7 normal. CPU prediction, no crash, no rerun.
+- This entry was written after the fact: the run and the summary files existed before they were logged here. `summary` was rerun for both crops and is byte-identical to the saved files.
+- Outputs: `experiments/results/test_summary_labelbox.txt`, `test_summary_centre.txt` (summary text), `experiments/results/segmentation_test_csv/dice_test_*.csv` (18 per-case CSVs; CSVs are normally git-ignored and were added with `git add -f`).
+- Headline (infarct Dice, 13 pathological cases, 10,000-resample patient bootstrap): labelbox crop, PRIMARY 2 vs 1 +0.0376 [+0.0165, +0.0607] (excludes 0); 3 vs 1 +0.0036 [-0.0102, +0.0173]; 2 vs 3 +0.0339 [+0.0149, +0.0572]. Centre crop: 2 vs 1 +0.0242 [+0.0034, +0.0454]; 3 vs 1 -0.0046 [-0.0265, +0.0223]; 2 vs 3 +0.0287 [+0.0121, +0.0461]. Full tables in the summary files.
+- False-positive infarct voxels per normal case (mean over seeds): labelbox arm 1 4.67, arm 2 33.90, arm 3 9.43; centre arm 1 28.38, arm 2 34.19, arm 3 8.24. Arm 2 has more than arm 1 in the labelbox crop.
+- CSV SHA-256 (also in `experiments/results/segmentation_test_csv_SHA256.txt`):
+```
+ea6e665a1a04d746c435239ac68dc4a4f42ab56cc67d2d938e3ce9cf2ca6b6eb  dice_test_centre_arm1_seed0.csv
+2885e94b45c980186b107c76871b6a58755c65dbcacfda3e675b5bbab37712ee  dice_test_centre_arm1_seed1.csv
+a9dab9bb7846cce379e33cd43d26ec345223e18ed53bf80281f86996cd41d4f3  dice_test_centre_arm1_seed2.csv
+25b656ec13f57847200073b0ba3ff3a614cb6c2102bdc74ecbc858aceb8e1b64  dice_test_centre_arm2_seed0.csv
+ef2b6de75854d9b7c9be4af0621d736bfd9aaa9c764f9f3dda80b5445deea311  dice_test_centre_arm2_seed1.csv
+2675cf3b1d98011dd789dca4bf574f6adb6787a9cd47dd32721757cc7ffed8f9  dice_test_centre_arm2_seed2.csv
+7e666043474d2094e79eaa849721be9a4643384ed3f9942b9b865d2cdda7db81  dice_test_centre_arm3_seed0.csv
+1929bb59f3ed0e9b272ddeabdaa557d46ab499fa71c26f97d003ddbf2479663c  dice_test_centre_arm3_seed1.csv
+a86527739fe0244a2686df9d5ad988afc7377af0bbae4c62cf468a2e129b0956  dice_test_centre_arm3_seed2.csv
+8ab1cb8020d5f9bca847e50f246fe81d32860e9d742f9e04b0cbe7d91d7ca636  dice_test_labelbox_arm1_seed0.csv
+52f75940f3728d9e8494f0050fee0f571f98346e71a40bf978483f37a1316f96  dice_test_labelbox_arm1_seed1.csv
+4ef4ed5235e60931d34591e86f3043c7fe2526b053d97c472597b6658553495a  dice_test_labelbox_arm1_seed2.csv
+4f05e309242169eeb83b36c632c99522d64d12acf26ee312d8442a4cb2d8e89e  dice_test_labelbox_arm2_seed0.csv
+22ab36a6b60092de28614a80d4c1bb3b44172209190066340379228ac9a36d59  dice_test_labelbox_arm2_seed1.csv
+f20ae05c47b5f004a5b89b934dfe15ee5a0414a27f5b4575f85be3419a17d74d  dice_test_labelbox_arm2_seed2.csv
+35379ba816503e78e3f5fb0fe8fd4b19c67aa50054c04cae17bbe17a74ce43ea  dice_test_labelbox_arm3_seed0.csv
+4a56070c910e05aa5df3b4c1d704c17e8db4201ac0eb47cf7ba227994a0f7589  dice_test_labelbox_arm3_seed1.csv
+e26c56f4b4194b6329f3f33841926bc22c61a279db31424ae753aef8629a1662  dice_test_labelbox_arm3_seed2.csv
+```
+
+## 2026-11-09: MedGemma-4B zero-shot, all 100 cases
+- Dates (from the file times of the output records): the 3-case check (written 2026-11-09 01:35) and the first 50 further cases (01:35 to 02:21, earlier session) ran on 2026-11-09; the last 47 cases (24 + 23, 12:40 to 12:48) ran on 2026-12-08. Entry written 2026-12-08.
+- Same script (`experiments/medgemma_100.py`, unchanged), revision `290cda5eeccbee130f987c4ad74a59ae6f196408` in all 100 records, greedy, max_new_tokens 1024, Gemini's prompt text. 3 cases from the check, 50 from an earlier session of this run (not logged at the time), and 47 now in two chunks (24 and 23 cases; container 480 s and 448 s). Records: `experiments/results/medgemma_100/`; counts: `experiments/medgemma_summary.py` -> `experiments/results/medgemma_summary.txt`.
+- Hit the 1024-token limit: 25 of 100. Median 120 new tokens. Names a wall for the infarct: 7 of 100 (P026, P039, P063, P069, P096, P097, P099; regex, not read one by one beyond the printed sentences; P063 and P099 say "edema ... [region: infarct]"). Technique line with scanner/sequence detail (Tesla, SSFP, cine, gadolinium, ...): 47 of 100 (regex; the model was not given scanner information). Location correctness against the mask was NOT scored.
+- Cost: the 2 chunks of this session about $0.29 and the 3-case check about $0.06 at the unverified $1.10/h; the earlier session's container time and the failed attempt (billed) were not recorded, so the total is not known; below the $3 cap by every estimate (total generation time of the 100 records is 1,493 s). Modal billing page not read.
+
+## 2026-12-10: orientation case count (correction)
+- Written 2026-12-10; it concerns the README remark of an earlier date. The number of cases inspected to fix the orientation (image top = anterior, right = septal) was never logged. The README's earlier "5 cases" was an unlogged remark and has been removed. The author will re-check the 20-case `orientation_sample.png` (made by `verification/make_orientation_sample.py`). Until then the orientation is assumed, not confirmed by a cardiologist.

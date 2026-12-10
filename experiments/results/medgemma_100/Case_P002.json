@@ -1,0 +1,39 @@
+{
+  "patient_id": "Case_P002",
+  "model": "google/medgemma-4b-it",
+  "slice_used": "overlays/Case_P002/slice_04_plain.png",
+  "output": "1) Technique/quality statement: The image is a LGE-CMR slice with corresponding segmentation overlay. [region: lv_cavity]\n\n2) Findings: The left ventricular cavity is present [region: lv_cavity]. The myocardium is present [region: myocardium]. There is an infarct present [region: infarct]. There is no microvascular obstruction present [region: mvo].\n\n3) Impression: The left ventricular cavity, myocardium, infarct, and microvascular obstruction are all present in the image.\n",
+  "grounding_check": {
+    "n_region_tags_found": 4,
+    "tags_found": [
+      "lv_cavity",
+      "myocardium",
+      "infarct",
+      "mvo"
+    ],
+    "invalid_region_names": [],
+    "approx_findings_sentences": 4,
+    "tags_outside_findings": [
+      "lv_cavity"
+    ],
+    "duplicated_impression": false,
+    "likely_fully_tagged": false
+  },
+  "generation_settings": {
+    "model_id": "google/medgemma-4b-it",
+    "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "gpu": "A10G",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.22.2",
+    "load_seconds": 47.3,
+    "container_seconds": 98.6,
+    "prompt_source": "report_generation/prompts_region_grounded.gemini_region_grounded_report (unchanged)"
+  },
+  "seconds": 4.59,
+  "input_tokens": 1012,
+  "new_tokens": 107,
+  "hit_max_new_tokens": false
+}

@@ -1,5 +1,7 @@
 Copyright (c) 2026 Amdjed Khelifi. All rights reserved. See LICENSE.
 
+**New here? Read [docs/START_HERE.md](docs/START_HERE.md) first (10 minutes: what exists, results, limits).**
+
 # Cardiac MRI Grounded VLM
 
 Research code for cardiac MRI reports that can be checked against the scan: region-grounded report generation, synthetic data, geometry checks, and physician review. For a plain-language summary of the whole project, see [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
@@ -40,7 +42,7 @@ Two generations of approach here, both present for reference:
 ### `verification/`
 Quantitative tools to check report claims against actual mask geometry, rather than trusting model output or eyeballing images.
 - `verify_slice_claims.py` — `angular_coverage()` (what % of the ring a region covers), `contiguity_score()` (smooth solid arc vs. scattered fragments), `position_along_arc()` (is a region centered or off to one edge)
-- `assign_aha17_segment.py` — computes AHA 17-segment assignment from mask geometry. **Orientation:** image top = anterior, image right = septal, slice 0 = apex and last slice = base (confirmed by author inspection of 5 cases, pending cardiologist confirmation). Limitation: base/mid/apical is a coarse thirds split of the slice stack on 5-9 slices (4-10 across EMIDEC), not a precise measurement.
+- `assign_aha17_segment.py` — computes AHA 17-segment assignment from mask geometry. **Orientation:** image top = anterior, image right = septal, slice 0 = apex and last slice = base (assumed from author inspection; not confirmed by a cardiologist). Limitation: base/mid/apical is a coarse thirds split of the slice stack on 5-9 slices (4-10 across EMIDEC), not a precise measurement.
 - `check_location_claims_batch.py` — checks the wall named in every report (anterior/inferior/septal/lateral) against the AHA17 wall computed from the mask
 - `spot_check_reports.py` — checks reports for P019, P004, P055, P060 against geometry already established
 - `slice_consistency_metrics.py`, `scan_real_consistency.py` — slice-to-slice smoothness of cavity size/centroid on real cases (shared metric used by the synthetic checks)
@@ -107,7 +109,9 @@ Applies to the LeFusion insert run v1 (200 volumes, `experiments/EXPERIMENT_LOG.
 
 ## Status
 
-The data and synthetic-generation stages are in progress. Experiments have not started.
+The data, synthetic-generation and segmentation experiments have run once on the 20 test patients (9 nnU-Net models, arms 1-3, 3 seeds); results and limits are in `docs/START_HERE.md` and `experiments/EXPERIMENT_LOG.md`.
+Report generation has been run with Gemini, a rule-based template and MedGemma-4B on 100 cases; location scoring is done for Gemini and the rule-based baseline, not yet for MedGemma.
+Not done: arms 4 and 5, the predicted-mask report pipeline, cardiologist confirmation of the orientation.
 
 ## Environment setup
 
