@@ -15,8 +15,8 @@ ORIENTATION STATUS (checked 2026-12-10; the assumptions listed below are what th
     and give no orientation.
   - Slice order is supported: in 80 of 80 train cases the LV cavity is larger at the high-index end
     (verification/slice_order_check.py, median Spearman +0.831 between slice index and cavity area), so slice 0 = apex.
-  - Left/right (which side the RV is on) is NOT confirmed. The anatomy readings are tentative and lean towards the
-    opposite of the assumption below. Location scores stay provisional until a clinician checks it.
+  - Left/right (which side the RV is on) is NOT confirmed. The anatomy readings (from orientation_sample.png and a 6-case
+    figure) are inconclusive. Location scores stay provisional until a clinician checks it.
     Dice results do not depend on it.
 ASSUMED ORIENTATION used by this script:
   - array slice [axis0, axis1] is read with axis0 as rows (row 0 = image top)

@@ -191,3 +191,9 @@ e26c56f4b4194b6329f3f33841926bc22c61a279db31424ae753aef8629a1662  dice_test_labe
 | gemini new100 | recall-only | 21/37 = .57 (.30 [.17-.46]) | 15/37 = .41 (.29 [.14-.42]) |
 | gemini new100 | two-sided | 8/37 = .22 (.07 [.00-.14]) | 4/37 = .11 (.08 [.00-.17]) |
 - The legacy check (arc-midpoint AHA segment) and the rule-based reports are not included (the rule-based reports use the same orientation to write their text, so mirroring only the scorer would be inconsistent).
+
+## 2026-12-10: correction to the orientation entries above (wording only; the earlier text is left as written)
+- (a) The anatomy readings mentioned in "slice-order check and orientation declaration" came from `orientation_sample.png` and a 6-case figure, not from `verification/orientation_crops.png`.
+- (b) The apex hypothesis was stated in the project chat before the run (not in a file). The earlier line "stated by the author before the check ran; recorded here after the run, not in a file beforehand" means the same.
+- (c) "lean towards the opposite of the code's assumption" is replaced by "inconclusive": the readings do not settle which side the RV is on. START_HERE, README and the `assign_aha17_segment.py` docstring now say "inconclusive".
+- Prompt check (read only, nothing changed): the pinned Gemini prompt text, `report_generation/prompts_region_grounded.py`, contains no orientation hint (no septal, lateral, RV, left/right, or anterior in the text sent; the only "anteroseptal" is in the `__main__` self-test report, which is not sent). The images sent are the plain and overlay PNGs of the stored array (`Image.fromarray`, no flip, no text or arrows drawn); the overlay colours are the only additions. `include_measurements` is False by default and the runs use the default, so the measurements JSON is not sent. MedGemma got the same text and images (`experiments/medgemma_100.py`).
