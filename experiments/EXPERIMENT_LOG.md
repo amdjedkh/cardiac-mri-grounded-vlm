@@ -137,6 +137,9 @@ Launched from commit `a76a706` (branch `launch-arms-1-3`), 2026-11-04 about 09:2
 - Cases Case_N006 (normal), Case_P001, Case_P002. N006 degenerated into a repeating list (59+ items, hit the 1024-token limit, 42 s); P001 and P002 gave 103 and 107 tokens, short generic text with all four regions present, one tag outside Findings. Container time 98.6 s (a first attempt of the same call failed on result deserialization after running; it was billed too). Estimated cost for the check about $0.03 x 2 at an unverified $1.10/h.
 - Hard cap 3 USD (time cap in the script). Waiting for the user's decision on the other 97.
 
+## 2026-11-09: orientation case count (correction)
+- The number of cases inspected to fix the orientation (image top = anterior, right = septal) was never logged. The README's earlier "5 cases" was an unlogged remark and has been removed. The author will re-check the 20-case `orientation_sample.png` (made by `verification/make_orientation_sample.py`). Until then the orientation is assumed, not confirmed by a cardiologist.
+
 ## 2026-11-09: test evaluation of the 9 nnU-Net models (run once, both crops)
 - Authorised by the user ("run on test"). Run 02:09 to 02:21 CET by `~/nnunet_work/run_test_all.sh`: `evaluate.py dice --split test --confirm "run on test"` for crops labelbox and centre, arms 1,2,3 x seeds 0,1,2 (18 calls, all exit 0). Script SHA-256 `cf6860f9f787940c929611c8c4b83c909ff8e7989fc670200aed8c068a20e4b4` (checked again before this entry; printed in every run header). Script not edited. Final checkpoints only (`checkpoint_final.pth`). 20 test cases, 13 pathological, 7 normal. CPU prediction, no crash, no rerun.
 - This entry was written after the fact: the run and the summary files existed before they were logged here. `summary` was rerun for both crops and is byte-identical to the saved files.

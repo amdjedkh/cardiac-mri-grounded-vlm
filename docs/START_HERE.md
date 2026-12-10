@@ -60,7 +60,7 @@ Per-seed difference in infarct Dice, arm 2 minus arm 1 (13 pathological cases):
 | Label-box | +0.0385 | +0.0384 | +0.0359 |
 | Centre | +0.0297 | +0.0262 | +0.0166 |
 
-LV, myocardium and MVO Dice, mean +- std over the 3 seeds (descriptive, no declared test). Mean over test cases that have the class in the expert mask; MVO has few cases and a large seed spread.
+LV, myocardium and MVO Dice, mean +- std over the 3 seeds (descriptive, no declared test). Mean over test cases that have the class in the expert mask; MVO is present in 8 of the 13 pathological test cases; the seed spread is large.
 
 | Crop | Class | Arm 1 | Arm 2 | Arm 3 |
 |---|---|---|---|---|
@@ -85,6 +85,7 @@ MedGemma-4B zero-shot, Gemini's prompt text, 100 cases (log: "MedGemma-4B zero-s
 
 ## Other limitations
 - Synthetic lesion contrast is about 63% of real (+0.146 vs +0.231 on the [-1, 1] scale).
+- Insert contrast rises with lesion size across tertiles (0.126, 0.152, 0.160) while real train lesions go the other way (0.251, 0.223, 0.219); log entry "2026-11-02: LeFusion lesion inserts into train normal hearts (insert run v1)", Results.
 - The AHA orientation (image top = anterior, right = septal) is assumed in both location checks and has not been confirmed by a cardiologist.
 - The generated images have no seed and cannot be regenerated; the backup is the only copy.
 - The test evaluation was logged after it ran, not before.
